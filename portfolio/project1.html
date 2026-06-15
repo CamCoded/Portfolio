@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Focus Cafe Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursorDot"><div class="cursor-dot"></div></div>
+  <div class="cursor" id="cursorRing"><div class="cursor-ring"></div></div>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="app">
+    <header id="header">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">C</span>
+        Portfolio
+      </a>
+      <nav>
+        <a href="index.html"    class="nav-tab active">Projects<span class="nav-tab-indicator"></span></a>
+        <a href="research.html" class="nav-tab">Research<span class="nav-tab-indicator"></span></a>
+        <a href="contact.html"  class="nav-tab">Contact<span class="nav-tab-indicator"></span></a>
+      </nav>
+      <a href="contact.html" class="header-cta">Available for work</a>
+    </header>
+
+    <main>
+      <div class="page-content">
+
+        <!-- ─── Hero ─── -->
+        <section class="cs-hero">
+          <a href="index.html" class="cs-back">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to Projects
+          </a>
+
+          <div class="cs-meta-row">
+            <span class="cs-tag">UI / UX</span>
+            <span class="cs-tag">Product Design</span>
+            <span class="cs-tag">Figma</span>
+            <span class="cs-dot"></span>
+            <span class="cs-year">2025</span>
+          </div>
+
+          <h1 class="cs-title">Focus Cafe — Bringing the Coffee Shop Experience Online</h1>
+          <p class="cs-subtitle">
+            A focus work app with ambient social presence. Designed for deep work sessions where you feel the quiet company of others without the distraction of feeds or notifications.
+          </p>
+
+          <div class="cs-stats">
+            <div class="cs-stat-item">
+              <div class="cs-stat-label">Role</div>
+              <div class="cs-stat-value">Lead Designer</div>
+            </div>
+            <div class="cs-stat-item">
+              <div class="cs-stat-label">Timeline</div>
+              <div class="cs-stat-value">6 Weeks</div>
+            </div>
+            <div class="cs-stat-item">
+              <div class="cs-stat-label">Deliverable</div>
+              <div class="cs-stat-value">Full Figma Design</div>
+            </div>
+            <div class="cs-stat-item">
+              <div class="cs-stat-label">Status</div>
+              <div class="cs-stat-value" style="display:flex;align-items:center;gap:6px;">
+                <span class="status-dot active"></span> Completed
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="cs-wrap">
+
+          <!-- ─── Cover image ─── -->
+          <div class="cs-cover reveal">
+            <div class="cs-cover-bg vis-1"></div>
+            <span class="cs-cover-label">FOCUS</span>
+            <div class="cs-cover-badge">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4.5v3l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              Full Figma Prototype
+            </div>
+          </div>
+
+          <!-- ─── Overview ─── -->
+          <div class="cs-section-label reveal">Overview</div>
+
+          <!-- Parallel row 1: image left, text right -->
+          <div class="cs-parallel reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-2"></div>
+              <span class="cs-parallel-image-num">01</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">The Problem</h2>
+              <p class="cs-parallel-body">
+                Working from home erases the ambient energy that coffee shops naturally provide — the soft background noise, the silent social contract to stay focused, and the feeling of shared purpose with strangers around you. Existing focus tools are sterile and lonely.
+              </p>
+              <p class="cs-parallel-body">
+                I wanted to design something that captured the intangible feeling of sitting in a busy café with your headphones in — present but undisturbed.
+              </p>
+              <div class="cs-parallel-note">
+                <span class="cs-parallel-note-icon">→</span>
+                How might we recreate the motivating social atmosphere of a coffee shop in a fully remote, distraction-free digital environment?
+              </div>
+            </div>
+          </div>
+
+          <!-- Parallel row 2: text left, image right -->
+          <div class="cs-parallel reverse reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-3"></div>
+              <span class="cs-parallel-image-num">02</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">Research & Discovery</h2>
+              <p class="cs-parallel-body">
+                The idea came from being a college student during finals week. I found myself and other going to coffe shops or librarys to work because being home was too distracting,I found that with so many people in these places, it was also very distracting.
+              </p>
+              <p class="cs-parallel-body">
+                Focus Cafe is designed to have that prescense of others working around you, but without the distractions of a real coffee shop. The app features a virtual "room" where users can see other characters and soft music. But there is no feed, no messaging, and no like button. A persistent timer and ambient sound mixer sit at the bottom. The only social interaction is a quiet "wave" when someone ends their session — a small, intentional moment of acknowledgement.
+              </p>
+              
+            </div>
+          </div>
+
+          <!-- ─── Metrics ─── -->
+           <!--
+          <div class="cs-section-label reveal">Key Insights</div>
+
+          <div class="cs-metrics reveal">
+            <div class="cs-metric">
+              <div class="cs-metric-value">87%</div>
+              <div class="cs-metric-label">prefer café over home for deep work</div>
+            </div>
+            <div class="cs-metric">
+              <div class="cs-metric-value">3×</div>
+              <div class="cs-metric-label">longer focus sessions with ambient social presence</div>
+            </div>
+            <div class="cs-metric">
+              <div class="cs-metric-value">40+</div>
+              <div class="cs-metric-label">participants in initial research sprint</div>
+            </div>
+            <div class="cs-metric">
+              <div class="cs-metric-value">6wk</div>
+              <div class="cs-metric-label">from brief to high-fidelity prototype</div>
+            </div>
+          </div>
+        -->
+          <!-- ─── Design System ─── -->
+          <div class="cs-section-label reveal">Design Process</div>
+
+          <!-- Parallel row 3: image left, text right -->
+          <div class="cs-parallel reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-4"></div>
+              <span class="cs-parallel-image-num">03</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">Branding and Design</h2>
+              <p class="cs-parallel-body">
+                The app is structured around a single primary screen — the "room." Users enter a virtual café space and see soft, anonymised silhouettes of others currently working. There is no feed, no messaging, and no like button.
+              </p>
+              <p class="cs-parallel-body">
+                A persistent timer and ambient sound mixer sit at the bottom. The only social interaction is a quiet "wave" when someone ends their session — a small, intentional moment of acknowledgement.
+              </p>
+            </div>
+          </div>
+
+          <!-- Full width image -->
+          <div class="cs-full-image reveal">
+            <div class="cs-full-image-bg vis-5"></div>
+            <span class="cs-full-image-label">CAFÉ</span>
+          </div>
+
+          <!-- Parallel row 4: text left, image right -->
+          <div class="cs-parallel reverse reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-1"></div>
+              <span class="cs-parallel-image-num">04</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">Visual Language</h2>
+              <p class="cs-parallel-body">
+                The visual system is deliberately warm and low-contrast. Rather than the stark white of productivity apps, Focus Cafe uses deep cream backgrounds, muted amber highlights, and soft grain textures — evoking a physical space rather than a dashboard.
+              </p>
+              <p class="cs-parallel-body">
+                Typography is set in a single variable font at loose tracking to slow the eye down and signal that this is a place to settle, not to scan.
+              </p>
+              <div class="cs-parallel-note">
+                <span class="cs-parallel-note-icon">→</span>
+                Every design decision asked: "does this feel like a café, or a SaaS tool?"
+              </div>
+            </div>
+          </div>
+
+          <!-- Parallel row 5: image left, text right -->
+          <div class="cs-parallel reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-2"></div>
+              <span class="cs-parallel-image-num">05</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">Prototyping & Testing</h2>
+              <p class="cs-parallel-body">
+                I built a high-fidelity interactive prototype in Figma with 3 key flows: onboarding, session start, and session end. Usability testing across 12 participants revealed that users found the "wave" farewell feature unexpectedly emotional — several described it as the most human interaction they'd had during a work day.
+              </p>
+              <p class="cs-parallel-body">
+                Iterations focused on reducing the perceived "gamification" of the timer and making ambient presence feel passive rather than performative.
+              </p>
+            </div>
+          </div>
+
+          <!-- ─── Pull quote ─── -->
+          <div class="cs-quote reveal">
+            <p class="cs-quote-text">
+              "It felt like the first time I'd genuinely felt the presence of other people while working from home. And I didn't have to talk to any of them."
+            </p>
+            <div class="cs-quote-attr">User testing participant, Session 3</div>
+          </div>
+
+          <!-- ─── Outcome ─── -->
+          <div class="cs-section-label reveal">Outcome</div>
+
+          <!-- Parallel row 6: text left, image right -->
+          <div class="cs-parallel reverse reveal">
+            <div class="cs-parallel-image">
+              <div class="cs-parallel-image-inner vis-3"></div>
+              <span class="cs-parallel-image-num">06</span>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">What I Learned</h2>
+              <p class="cs-parallel-body">
+                The most interesting design finding was that presence doesn't require identity. Users felt accountable to anonymised silhouettes as strongly as to named avatars — suggesting that the motivating power of a café comes from knowing others are working, not from knowing who they are.
+              </p>
+              <p class="cs-parallel-body">
+                This has broader implications for how we design social accountability in productivity tools — and opens questions about minimal social UX as a distinct design discipline.
+              </p>
+              <div class="cs-parallel-note">
+                <span class="cs-parallel-note-icon">→</span>
+                Currently exploring development partnerships to bring Focus Cafe to web and iOS.
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── Next project ─── -->
+          <div class="cs-next reveal">
+            <div>
+              <div class="cs-next-label">Next Project</div>
+              <div class="cs-next-title">Pulse Health App</div>
+            </div>
+            <a href="#" class="cs-next-link">
+              View case study
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-copy">© 2025 — All rights reserved</div>
+      <div class="footer-right">
+        <a href="#" class="footer-link">Resume</a>
+        <a href="#" class="footer-link">Dribbble</a>
+        <a href="#" class="footer-link">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>
