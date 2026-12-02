@@ -72,6 +72,10 @@
               </div>
             </div>
           </div>
+          <div class="cs-wip">
+            <span class="status-dot"></span>
+            <span><strong>Work in progress, not complete.</strong> The API is built and tested. The React front end is in development, so the screens on this page are the designs I'm building it from, not the finished app.</span>
+          </div>
           <div class="cs-links">
             <a href="https://github.com/CamCoded/Merci" class="btn-primary">View on GitHub <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
@@ -79,12 +83,16 @@
 
         <div class="cs-wrap">
 
+          <div class="cs-cover reveal">
+            <img class="cs-shot" src="images/merci-cover.webp" alt="Merci log in screen: A private bank that says thank you" />
+          </div>
+          <p class="cs-caption">Designs. Front end in development.</p>
+
           <div class="cs-section-label reveal">Overview</div>
 
           <div class="cs-parallel reveal">
             <div class="cs-parallel-image">
-              <div class="cs-parallel-image-inner vis-1"></div>
-              <span class="cs-parallel-image-num">01</span>
+              <img class="cs-shot" src="images/merci-01.webp" alt="Merci dashboard design with balance chart and recent activity" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Why a Bank App</h2>
@@ -211,8 +219,7 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
 
           <div class="cs-parallel reverse reveal">
             <div class="cs-parallel-image">
-              <div class="cs-parallel-image-inner vis-3"></div>
-              <span class="cs-parallel-image-num">06</span>
+              <img class="cs-shot" src="images/merci-06.webp" alt="Merci lockout screen after too many login attempts" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Testing the Hard Cases</h2>
@@ -226,12 +233,16 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
           </div>
 
 
+          <div class="cs-full-image reveal">
+            <img class="cs-shot" src="images/merci-full.webp" alt="Merci withdrawal failed screen showing requested amount and available balance" loading="lazy" />
+          </div>
+          <p class="cs-caption">The insufficient-funds screen, designed around the API's 422 response.</p>
+
           <div class="cs-section-label reveal">Design &amp; Next Steps</div>
 
           <div class="cs-parallel reveal">
             <div class="cs-parallel-image">
-              <div class="cs-parallel-image-inner vis-2"></div>
-              <span class="cs-parallel-image-num">07</span>
+              <img class="cs-shot" src="images/merci-07.webp" alt="Merci mobile designs: log in, dashboard and lockout" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Designing for Trust</h2>
@@ -247,8 +258,7 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
 
           <div class="cs-parallel reverse reveal">
             <div class="cs-parallel-image">
-              <div class="cs-parallel-image-inner vis-4"></div>
-              <span class="cs-parallel-image-num">08</span>
+              <img class="cs-shot" src="images/merci-08.webp" alt="Merci deposit screen design" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">What's Next</h2>
@@ -256,7 +266,7 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
                 The API is the foundation. Now I'm building the React front end on top of it: login, the account dashboard, deposit and withdraw flows with confirm screens, and a transaction history view (the endpoint already exists).
               </p>
               <p class="cs-parallel-body">
-                After that: an automated test suite and deployment, so the whole thing is live and clickable.
+                After that: an automated test suite and deployment, so the whole thing is live and clickable. Until then, Merci is a work in progress, and this page will grow as it does.
               </p>
               <div class="cs-parallel-note">
                 <span class="cs-parallel-note-icon">→</span>
