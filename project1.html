@@ -52,7 +52,7 @@
 
           <h1 class="cs-title">Focus Cafe — Bringing the Coffee Shop Experience Online</h1>
           <p class="cs-subtitle">
-            A focus work app with ambient social presence. Designed for deep work sessions where you feel the quiet company of others without the distraction of feeds or notifications.
+            A focus work app with ambient social presence. Designed for deep work sessions where you feel the quiet company of others, without feeds, likes or chat.
           </p>
 
           <div class="cs-stats">
@@ -119,10 +119,10 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Research & Discovery</h2>
               <p class="cs-parallel-body">
-                The idea came from being a college student during finals week. I found myself and other going to coffe shops or librarys to work because being home was too distracting,I found that with so many people in these places, it was also very distracting.
+                The idea came from being a college student during finals week. I found myself and others going to coffee shops or libraries to work because being home was too distracting. But with so many people in those places, they were distracting too.
               </p>
               <p class="cs-parallel-body">
-                Focus Cafe is designed to have that prescense of others working around you, but without the distractions of a real coffee shop. The app features a virtual "room" where users can see other characters and soft music. But there is no feed, no messaging, and no like button. A persistent timer and ambient sound mixer sit at the bottom. The only social interaction is a quiet "wave" when someone ends their session — a small, intentional moment of acknowledgement.
+                Focus Cafe is designed to give you the presence of others working around you, without the distractions of a real coffee shop. You pick a room by mood (Rainy Night Café, Late Night Grind, Silent Library or Soft Jazz Lounge) and sit down at a table with the pixel-art characters of everyone else focusing there. There's no feed and no like button. Just a Pomodoro timer, ambient sound, and people quietly working.
               </p>
               
             </div>
@@ -138,10 +138,10 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Branding and Design</h2>
               <p class="cs-parallel-body">
-                The app is structured around a single primary screen — the "room." Users enter a virtual café space and see soft, anonymised silhouettes of others currently working. There is no feed, no messaging, and no like button.
+                The app is structured around one primary screen: the room. You see who's at your table, how many people are focusing in the room, and your timer, all in one view. Want your own space? Create a room with a mood, a vibe, a capacity and public or private access.
               </p>
               <p class="cs-parallel-body">
-                A persistent timer and ambient sound mixer sit at the bottom. The only social interaction is a quiet "wave" when someone ends their session — a small, intentional moment of acknowledgement.
+                The timer runs in 25-minute Pomodoro rounds, with ambience you can switch between: Rain, Café, Keys and Lo-fi. When you need fewer distractions, Deep Focus strips the screen down to just the timer and a single lamp.
               </p>
             </div>
           </div>
@@ -159,10 +159,10 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Visual Language</h2>
               <p class="cs-parallel-body">
-                The visual system is deliberately warm and low-contrast. Rather than the stark white of productivity apps, Focus Cafe uses deep cream backgrounds, muted amber highlights, and soft grain textures — evoking a physical space rather than a dashboard.
+                The visual system is built to feel like a café after dark. Instead of the stark white of most productivity apps, Focus Cafe uses deep espresso backgrounds, caramel and amber highlights, and warm lamplight, with a palette named after the menu: Espresso, Caramel, Cream, Oat, Latte, Matcha and Lavender.
               </p>
               <p class="cs-parallel-body">
-                Typography is set in a single variable font at loose tracking to slow the eye down and signal that this is a place to settle, not to scan.
+                Headings use a pixel typeface that matches the pixel-art characters and rooms, while body text stays in a clean sans for readability. Your character is yours to build: skin tone, hair, outfit, accessories, even an idle animation.
               </p>
               <div class="cs-parallel-note">
                 <span class="cs-parallel-note-icon">→</span>
@@ -177,22 +177,14 @@
               <img class="cs-shot" src="images/fc-05.webp" alt="Log in and create account screens" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
-              <h2 class="cs-parallel-heading">Prototyping & Testing</h2>
+              <h2 class="cs-parallel-heading">Screens & Flows</h2>
               <p class="cs-parallel-body">
-                I built a high-fidelity interactive prototype in Figma with 3 key flows: onboarding, session start, and session end. Usability testing across 12 participants revealed that users found the "wave" farewell feature unexpectedly emotional — several described it as the most human interaction they'd had during a work day.
+                I designed the full set of screens across the app's core flows: onboarding (create an account, build your character), a focus session (pick a room, focus, go deep, finish), and the progress loop (XP, levels, streaks and badges), plus profile and settings.
               </p>
               <p class="cs-parallel-body">
-                Iterations focused on reducing the perceived "gamification" of the timer and making ambient presence feel passive rather than performative.
+                Rewards stay quiet. XP shows up as a slim bar in the room and a summary when a session ends, never as a pop-up mid-focus. Leveling up unlocks cosmetics like new hair colors and the Jazz room, not leaderboards.
               </p>
             </div>
-          </div>
-
-          <!-- ─── Pull quote ─── -->
-          <div class="cs-quote reveal">
-            <p class="cs-quote-text">
-              "It felt like the first time I'd genuinely felt the presence of other people while working from home. And I didn't have to talk to any of them."
-            </p>
-            <div class="cs-quote-attr">User testing participant, Session 3</div>
           </div>
 
           <!-- ─── Outcome ─── -->
@@ -206,14 +198,14 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">What I Learned</h2>
               <p class="cs-parallel-body">
-                The most interesting design finding was that presence doesn't require identity. Users felt accountable to anonymised silhouettes as strongly as to named avatars — suggesting that the motivating power of a café comes from knowing others are working, not from knowing who they are.
+                The hardest design problem was making other people feel present without letting them become a distraction. The answer was to show presence, not activity: you see who's at your table and how many people are focusing, but nobody can message you mid-session.
               </p>
               <p class="cs-parallel-body">
-                This has broader implications for how we design social accountability in productivity tools — and opens questions about minimal social UX as a distinct design discipline.
+                Designing the reward system taught me the same lesson from the other side. XP and streaks keep people coming back, but they had to stay in the background so the timer, not the score, stays the center of the experience.
               </p>
               <div class="cs-parallel-note">
                 <span class="cs-parallel-note-icon">→</span>
-                Currently exploring development partnerships to bring Focus Cafe to web and iOS.
+                Next step: building the screens out as a working Flutter app.
               </div>
             </div>
           </div>
