@@ -50,7 +50,7 @@
           </div>
           <h1 class="cs-title">Merci — A Bank App Where the Edge Cases Come First</h1>
           <p class="cs-subtitle">
-            A banking app I'm building from scratch: accounts, login, deposits and withdrawals. Money is where small bugs get expensive, so I built the API to handle the hard cases first: secure login, abuse limits, and balances that can't go wrong.
+            A full-stack banking app I'm designing and building solo, to prove I can ship secure server logic, not just interfaces. I built the API first, audited it against OWASP and NIST guidance, and designed every screen around what the server actually enforces.
           </p>
           <div class="cs-stats">
             <div class="cs-stat-item">
@@ -97,14 +97,13 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Why a Bank App</h2>
               <p class="cs-parallel-body">
-                Most portfolio apps never face a real edge case. A bank app can't avoid them: two withdrawals at the same instant, someone guessing passwords, a deposit that saves the balance but not the record. Every one of those is a bug you can't ship.
+                I wanted to prove I can ship secure server logic, not just interfaces. A bank app forces the hard questions: how passwords are stored, how one user is kept out of another's account, and what happens when two withdrawals land at once.
               </p>
               <p class="cs-parallel-body">
-                I wanted a project that made me think like a back-end engineer, not just build screens. So I built the API first and made it hard to break before designing the UI on top.
+                The goal was a project a hiring team could open and question. A user signs up, logs in, starts with $50,000, and deposits or withdraws money, with every rule enforced on the server. I own all of it: the brand, the UX/UI design, the front end and the back end.
               </p>
             </div>
           </div>
-
 
           <div class="cs-parallel reverse reveal">
             <div class="cs-parallel-image cs-code">
@@ -119,72 +118,93 @@
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Architecture</h2>
               <p class="cs-parallel-body">
-                A React + Vite client talks to an Express 5 API written in TypeScript. Prisma handles the database with three models: a user owns one account, and every change to that account's balance writes a transaction record.
+                Merci is two separate programs: a React client people see, and an Express API that owns every rule and every dollar. Before a route touches the database, a request passes the rate limit, Zod validation and the token check. Because the API stands alone, a phone app could use it without changing the server.
               </p>
               <p class="cs-parallel-body">
-                Money is stored as whole cents, never decimals, so $0.10 + $0.20 always equals $0.30. Each transaction also saves the balance right after it, which makes the history auditable line by line.
+                Money is stored as whole cents, never decimals, so a bank can't lose a cent to rounding. Each transaction also saves the balance right after it, so the activity list shows a running balance with no math on the client. SQLite keeps local setup to one file; the Prisma models move to Postgres unchanged for deployment.
               </p>
             </div>
           </div>
-
 
           <div class="cs-section-label reveal">Security</div>
 
           <div class="cs-parallel reveal">
             <div class="cs-parallel-image cs-code">
+              <div class="cs-code-file">security audit</div>
+<pre><span class="c">// OWASP + NIST checklist</span>
+<span class="k">Already solid</span>   money logic, bcrypt, Zod,
+                user ID from token only
+<span class="k">Fix now</span>         7 gaps in login + server setup
+<span class="k">Before front end</span>  3 more
+
+<span class="k">Progress</span>        5 of 8 steps shipped,
+                each with a test that proves it</pre>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">The Audit</h2>
+              <p class="cs-parallel-body">
+                Once the API worked, I audited it against a checklist drawn from OWASP and NIST guidance. The money logic passed every check. The gaps were in login and server setup, which is where most real account takeovers start.
+              </p>
+              <p class="cs-parallel-body">
+                I found 7 gaps worth fixing now and 3 to fix before the front end ships, and I'm closing them one step at a time. Each fix comes with a test script in the repo that proves it, so anyone can rerun it.
+              </p>
+            </div>
+          </div>
+
+          <div class="cs-parallel reverse reveal">
+            <div class="cs-parallel-image cs-code">
               <div class="cs-code-file">server / auth.ts</div>
-<pre><span class="c">// Always run bcrypt, even when the email
-// doesn't exist, so response time can't
-// reveal which emails have accounts</span>
+<pre><span class="c">// Unknown emails still run bcrypt,
+// against a dummy hash made at startup</span>
 const passwordMatches = await bcrypt.compare(
   password,
   user?.passwordHash ?? DUMMY_HASH,
 );
 
-if (!user || !passwordMatches) {
-  return res.status(401)
-    .json({ error: "Invalid email or password." });
-}</pre>
+<span class="c">// Avg login time        before   after</span>
+<span class="c">// real email, wrong pw   56ms    56ms</span>
+<span class="c">// unknown email           2ms    54ms</span></pre>
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Login That Doesn't Leak</h2>
               <p class="cs-parallel-body">
-                A login form can leak which emails have accounts, through different error messages or different response times. Merci closes both. Every failure returns the same message, and unknown emails still run a full bcrypt check against a dummy hash, so every login takes the same time.
+                Every failed login already returned the same message, but timing gave it away. I averaged logins on a local copy: a wrong password on a real email took 56ms, while an unknown email came back in 2ms. Response time alone revealed which emails had accounts.
               </p>
               <p class="cs-parallel-body">
-                Emails are trimmed and lowercased so "Cam@Merci.dev" and "cam@merci.dev" are one account, and passwords are capped at 64 characters because bcrypt silently ignores anything past 72 bytes. Sessions use short-lived JWTs.
+                Now unknown emails are checked against a dummy hash made at startup, so both paths do the same work: 54ms vs 56ms. Emails are trimmed and lowercased so "Cam@Merci.dev" and "cam@merci.dev" are one account, and passwords are capped at 64 characters because bcrypt silently ignores anything past 72 bytes.
               </p>
             </div>
           </div>
 
-
-          <div class="cs-parallel reverse reveal">
+          <div class="cs-parallel reveal">
             <div class="cs-parallel-image cs-code">
               <div class="cs-code-file">server / rate limits</div>
 <pre><span class="k">Layer 1</span>  per email     5 failed / 15 min
 <span class="k">Layer 2</span>  per device   20 failed / 15 min
 <span class="k">Layer 3</span>  sign-ups     10 / hour
 
-<span class="c">// Same message for layers 1 and 2, so an
-// attacker can't tell which limit they hit</span>
-"Too many login attempts.
- Try again in 15 minutes."</pre>
+<span class="c">// 15 wrong passwords at the same instant</span>
+<span class="c">// before: all 15 checked</span>
+<span class="c">// after:  5 checked, 10 blocked</span></pre>
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Rate Limiting in Layers</h2>
               <p class="cs-parallel-body">
-                One limit isn't enough. A per-device limit alone lets an attacker rotate devices against one account, and a per-email limit alone lets one device spray thousands of accounts. So there are three layers: per email, per device, and on sign-ups.
+                My first lockout had a race condition. It read the failed-login count, added one, and wrote it back in a separate step, so requests arriving at the same instant all read the same old count. I proved it by firing 15 wrong passwords at once: all 15 were checked, when the cap was 5.
               </p>
               <p class="cs-parallel-body">
-                The email limit counts any address typed in, real or not, so the lockout itself can't be used to discover accounts. Successful logins don't count against anyone. The API also runs Helmet security headers and locked-down CORS.
+                I replaced it with a per-email limiter that counts the instant a request arrives: now 5 are checked and 10 blocked. It counts any email typed in, real or not, so the lockout can't reveal who has an account. A per-device limit and a sign-up limit cover the other angles, and about 40 lines of lockout code were deleted along the way.
               </p>
+              <div class="cs-parallel-note">
+                <span class="cs-parallel-note-icon">→</span>
+                Trade-off: counts live in server memory, so a restart clears them. In production I'd point the same limiter at Redis.
+              </div>
             </div>
           </div>
 
-
           <div class="cs-section-label reveal">Data Integrity</div>
 
-          <div class="cs-parallel reveal">
+          <div class="cs-parallel reverse reveal">
             <div class="cs-parallel-image cs-code">
               <div class="cs-code-file">server / account.ts</div>
 <pre><span class="c">// Check AND subtract in one database step.
@@ -207,7 +227,7 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
                 The classic bug: check the balance, then subtract. If two withdrawals arrive at the same moment, both pass the check and the account goes negative. Merci does the check and the subtraction in a single database step, so that can't happen.
               </p>
               <p class="cs-parallel-body">
-                Every balance change and its transaction record are saved together in one database transaction. If either fails, neither is saved. Amounts are validated with Zod: whole cents, positive, and capped at $10,000 per transaction.
+                Every balance change and its transaction record are saved together, or not at all. Amounts are validated with Zod: whole cents, positive, and capped at $10,000 per transaction. Account routes take the user ID from the verified token, never from the request, so no one can reach another user's money by changing an ID.
               </p>
               <div class="cs-parallel-note">
                 <span class="cs-parallel-note-icon">→</span>
@@ -216,22 +236,27 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
             </div>
           </div>
 
-
-          <div class="cs-parallel reverse reveal">
-            <div class="cs-parallel-image">
-              <img class="cs-shot" src="images/merci-06.webp" alt="Merci lockout screen after too many login attempts" loading="lazy" />
+          <div class="cs-parallel reveal">
+            <div class="cs-parallel-image cs-code">
+              <div class="cs-code-file">before / after</div>
+<pre><span class="k">Test</span>                    <span class="k">Before</span>       <span class="k">After</span>
+Another site reads API  allowed      blocked
+Broken JSON             stack trace  generic error
+Server crash            DB query     generic error
+Short JWT_SECRET        fails later  won't start
+65-char password        accepted     rejected
+" Mixed@Merci.dev "     rejected     mixed@merci.dev</pre>
             </div>
             <div class="cs-parallel-copy">
-              <h2 class="cs-parallel-heading">Testing the Hard Cases</h2>
+              <h2 class="cs-parallel-heading">Hardening and Testing</h2>
               <p class="cs-parallel-body">
-                I wrote test scripts that attack the API the way a real user or attacker would: comparing login response times for real and unknown emails, hammering the lockout, spamming sign-ups, and checking that account numbers are random and unique.
+                Step 4 of the audit locked down the server itself. The API now only answers Merci's own site, sends four security headers through Helmet, never shows stack traces, and refuses to start without a strong JWT secret. Before, a broken request came back as an HTML page exposing the database query and file paths.
               </p>
               <p class="cs-parallel-body">
-                These live in the repo next to the code. Next step is moving them into an automated test suite that runs on every push.
+                Each step has its own test script: lockout races, login timing, sign-up limits, server hardening and account-number randomness. Account numbers now come from Node's crypto module instead of Math.random, and a million generated numbers all came out as valid 10-digit numbers.
               </p>
             </div>
           </div>
-
 
           <div class="cs-full-image reveal">
             <img class="cs-shot" src="images/merci-full.webp" alt="Merci withdrawal failed screen showing requested amount and available balance" loading="lazy" />
@@ -247,34 +272,55 @@ if (updated.count === 0) return null; <span class="c">// → 422</span></pre>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">Designing for Trust</h2>
               <p class="cs-parallel-body">
-                Merci's brand is crimson and light brown: warm, not the cold blue of most banks. Orange Avenue is the main typeface, with Priestacy, a signature script, reserved for customer names, like signing a check.
+                I took Merci from a brand guide to 25 artboards and two playable prototypes, desktop and mobile, each in empty, filled, loading and error states. The direction: luxury, clean and warm. Sand backgrounds, frosted-glass cards, one crimson accent, and three typefaces with strict jobs: Orange Avenue for the wordmark and balance, Priestacy for the customer's name, DM Sans for everything functional.
               </p>
               <p class="cs-parallel-body">
-                The UI is designed around the moments that matter in a bank app: a confirm step before any money moves, and a clear insufficient-funds screen that tells you what you can do instead of just saying no.
+                Every look-driven choice was checked against contrast and touch targets. Red never means money out: deposits are crimson, withdrawals are ink. The glass stays at 62% white because any thinner drops gray text below 4.5:1 contrast. Every target is at least 44px, and mobile inputs use 16px text so phones don't zoom in.
               </p>
             </div>
           </div>
 
-
           <div class="cs-parallel reverse reveal">
+            <div class="cs-parallel-image cs-code">
+              <div class="cs-code-file">security screens</div>
+<pre><span class="k">Screen</span>              <span class="k">Grounded in</span>
+Too many attempts   5 failed logins per email
+                    → 15-minute lock (auth.ts)
+Signed out          "Your session expired.
+                     Log in again." (middleware.ts)
+Still there?        No idle timer yet: the
+                    2-minute warning is a
+                    design assumption</pre>
+            </div>
+            <div class="cs-parallel-copy">
+              <h2 class="cs-parallel-heading">Design Grounded in the Code</h2>
+              <p class="cs-parallel-body">
+                I tied the security screens to what my server already enforces, so the design never promises behavior the code doesn't have. The lockout screen uses the server's exact words and counts down from 15:00. It says "login attempts", never "account locked", to match a limiter built so a lockout can't reveal who has an account.
+              </p>
+              <p class="cs-parallel-body">
+                Where the design gets ahead of the code, I say so. The "Still there?" warning assumes an idle timer I haven't built yet, and it's first on the list below.
+              </p>
+            </div>
+          </div>
+
+          <div class="cs-parallel reveal">
             <div class="cs-parallel-image">
               <img class="cs-shot" src="images/merci-08.webp" alt="Merci deposit screen design" loading="lazy" />
             </div>
             <div class="cs-parallel-copy">
               <h2 class="cs-parallel-heading">What's Next</h2>
               <p class="cs-parallel-body">
-                The API is the foundation. Now I'm building the React front end on top of it: login, the account dashboard, deposit and withdraw flows with confirm screens, and a transaction history view (the endpoint already exists).
+                Merci is a work in progress. Next up is building the React front end from these designs: login, dashboard, and the deposit and withdraw flows, porting the prototype's carousel and money-flow logic into components.
               </p>
               <p class="cs-parallel-body">
-                After that: an automated test suite and deployment, so the whole thing is live and clickable. Until then, Merci is a work in progress, and this page will grow as it does.
+                After that: the last three security steps (double-submit protection, token revocation and a breached-password check), the idle timer and password reset, automated tests with Vitest and Supertest on every push, and deployment on Postgres with a live link.
               </p>
               <div class="cs-parallel-note">
                 <span class="cs-parallel-note-icon">→</span>
-                Follow the build on GitHub. I push after every step.
+                Follow the build on GitHub. I commit after every working step.
               </div>
             </div>
           </div>
-
 
           <!-- ─── Next project ─── -->
           <div class="cs-next reveal">
