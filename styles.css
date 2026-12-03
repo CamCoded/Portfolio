@@ -788,3 +788,91 @@ footer {
 .cs-wip .status-dot { margin-top: 7px; flex-shrink: 0; }
 .cs-caption { font-size: 12px; color: var(--text-tertiary); margin-top: -8px; margin-bottom: 8px; }
 .project-tag.wip { color: var(--text-secondary); border-color: var(--border-hover); }
+
+/* ─── Mobile & touch polish ─── */
+
+/* Cursor stays hidden until a real mouse moves */
+.cursor { opacity: 0; transition: opacity 0.2s; }
+body.has-mouse .cursor { opacity: 1; }
+
+/* Custom cursor only on real mouse devices */
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto; }
+  .cursor { display: none; }
+  .nav-tab, .header-cta, .btn-primary, .btn-ghost, .footer-link, .section-link,
+  .project-card, .research-card, .contact-link-item, .form-submit,
+  .cs-back, .cs-next-link { cursor: pointer; }
+
+  /* No sticky hover lifts after a tap */
+  .project-card:hover, .research-card:hover, .btn-primary:hover,
+  .form-submit:hover, .contact-link-item:hover { transform: none; box-shadow: none; }
+  .project-card:active { transform: scale(0.985); transition: transform 0.15s; }
+  .btn-primary:active, .form-submit:active, .btn-ghost:active { transform: scale(0.97); }
+}
+
+@media (max-width: 600px) {
+  /* Header: keep it from crowding on small phones */
+  header { height: 64px; padding: 0 16px; }
+  main { padding-top: 64px; }
+  .logo { gap: 8px; font-size: 16px; }
+  .nav-tab { padding: 10px 11px; }
+
+  /* Tighter vertical rhythm */
+  .hero { padding-top: 56px; padding-bottom: 56px; }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-sub { margin-bottom: 36px; font-size: 15px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions a { flex: 1 1 140px; justify-content: center; white-space: nowrap; }
+  .hero-actions a svg { flex-shrink: 0; }
+  .cs-cover + .cs-caption { margin-top: -44px; margin-bottom: 40px; }
+  .marquee-wrap { margin-bottom: 56px; }
+  .section { padding-bottom: 64px; }
+  .research-hero { padding-top: 56px; padding-bottom: 32px; }
+  .skills-focus { margin: 0 0 64px; }
+  .skills-grid { margin: 0 24px; gap: 12px; grid-template-columns: 1fr; }
+  .contact-wrap { padding-top: 48px; }
+
+  /* Project cards */
+  .project-info { padding: 20px; }
+
+  /* iOS zooms into inputs under 16px */
+  .form-input, .form-textarea { font-size: 16px; }
+
+  /* Case studies */
+  .cs-hero { padding-top: 40px; padding-bottom: 48px; }
+  .cs-back { margin-bottom: 28px; padding: 6px 0; }
+  .cs-subtitle { font-size: 16px; }
+  .cs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+
+  /* Wide shots go edge to edge so the screens are readable */
+  .cs-cover, .cs-full-image {
+    width: calc(100% + 48px); margin-left: -24px; margin-right: -24px;
+    border-radius: 0; border-left: none; border-right: none;
+    margin-bottom: 56px;
+  }
+  .cs-cover { margin-top: 40px; }
+  .cs-cover-badge { bottom: 10px; right: 10px; padding: 7px 11px; font-size: 11px; }
+  .cs-parallel, .cs-metrics, .cs-quote { margin-bottom: 56px; }
+  .cs-parallel-heading { font-size: 24px; }
+  .cs-next { margin-top: 56px; }
+  .cs-next-link { width: 100%; justify-content: center; }
+
+  /* Bigger tap targets in footer */
+  footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .footer-link { padding: 8px 0; display: inline-block; }
+
+  /* Lighter background effects on phones */
+  .orb { filter: blur(80px); }
+  .orb-1 { width: 360px; height: 360px; }
+  .orb-3 { display: none; }
+}
+
+@media (max-width: 360px) {
+  .logo-text { display: none; }
+  .hero-title { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

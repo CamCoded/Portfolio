@@ -1,9 +1,13 @@
-// ─── Cursor ───
+// ─── Cursor (mouse devices only) ───
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const dot  = document.getElementById('cursorDot');
 const ring = document.getElementById('cursorRing');
 let mx = 0, my = 0, rx = 0, ry = 0;
 
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (finePointer) document.body.classList.add('has-mouse');
+});
 
 function animCursor() {
   dot.style.left  = mx + 'px';
@@ -14,7 +18,7 @@ function animCursor() {
   ring.style.top  = ry + 'px';
   requestAnimationFrame(animCursor);
 }
-animCursor();
+if (finePointer && dot && ring) animCursor();
 
 document.querySelectorAll('a, button, .project-card, .research-card, .contact-link-item').forEach(el => {
   el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
@@ -59,7 +63,7 @@ const counterObs = new IntersectionObserver(entries => {
 document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
 
 // ─── Card tilt ───
-document.querySelectorAll('.tilt').forEach(card => {
+if (finePointer) document.querySelectorAll('.tilt').forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width  - 0.5;
